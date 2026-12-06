@@ -190,7 +190,7 @@ fun _join(parts: list[str], a: int, b: int) -> str {
     if b - a == 1 {
         return parts[a]
     }
-    let mid = a + (b - a) / 2
+    let mid = a + (b - a) div 2
     return _join(parts, a, mid).concat(_join(parts, mid, b))
 }
 

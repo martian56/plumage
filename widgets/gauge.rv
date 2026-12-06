@@ -50,7 +50,7 @@ impl Widget for Gauge {
         if area.is_empty() {
             return
         }
-        let filled = area.w * self.pct / 100
+        let filled = area.w * self.pct div 100
         var y = area.y
         while y < area.y + area.h {
             var x = 0
@@ -69,7 +69,7 @@ impl Widget for Gauge {
             text = "${self.pct}%"
         }
         text = truncate(text, area.w)
-        let mid = area.y + area.h / 2
+        let mid = area.y + area.h div 2
         let lx = area.x + align_offset(Align.Center, width(text), area.w)
         buf.set_string(lx, mid, text, self.bar_style.reverse())
         return

@@ -65,7 +65,7 @@ fun align_offset(align: Align, line_width: int, avail: int) -> int {
     }
     return match align {
         case Left { 0 }
-        case Center { d / 2 }
+        case Center { d div 2 }
         case Right { d }
     }
 }
