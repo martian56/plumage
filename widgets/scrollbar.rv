@@ -59,13 +59,13 @@ impl Widget for Scrollbar {
         if self.total <= self.visible {
             return
         }
-        var thumb_h = area.h * self.visible / self.total
+        var thumb_h = area.h * self.visible div self.total
         if thumb_h < 1 {
             thumb_h = 1
         }
         let max_pos = self.total - self.visible
         let travel = area.h - thumb_h
-        let top = self.position * travel / max_pos
+        let top = self.position * travel div max_pos
         var t = 0
         while t < thumb_h {
             buf.set(area.x, area.y + top + t, "█", self.thumb_style)

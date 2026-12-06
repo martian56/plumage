@@ -101,7 +101,7 @@ fun _sizes(total: int, cons: list[Constraint]) -> list[int] {
                 fixed = fixed + n
             }
             case Pct(p) {
-                let n = total * p / 100
+                let n = total * p div 100
                 sizes.push(n)
                 weights.push(0)
                 fixed = fixed + n
@@ -127,7 +127,7 @@ fun _sizes(total: int, cons: list[Constraint]) -> list[int] {
         i = 0
         while i < sizes.len() {
             if weights[i] > 0 {
-                let share = leftover * weights[i] / flex_weight
+                let share = leftover * weights[i] div flex_weight
                 sizes[i] = sizes[i] + share
                 given = given + share
                 last_flex = i
