@@ -129,11 +129,11 @@ fun run[M](app: App[M]) -> bool {
         // this a drag floods the loop with one full render per report and
         // selecting text visibly slows the app. Non-coalescable events stop
         // the drain and are handled on the next iteration via `held`.
-        if _coalesces(got) {
+        if coalesces(got) {
             var draining = true
             while draining {
                 let nxt = term.read_event(0)
-                if _coalesces(nxt) {
+                if coalesces(nxt) {
                     got = nxt
                 } else {
                     match nxt {
@@ -232,7 +232,7 @@ fun run[M](app: App[M]) -> bool {
 // Whether an input event can be replaced by a newer one of the same kind:
 // mouse drags and motion reports, where only the latest position matters.
 // Public so the policy is testable without a terminal.
-fun _coalesces(e: InputEvent) -> bool {
+fun coalesces(e: InputEvent) -> bool {
     return match e {
         case Mouse(m) {
             match m.kind {
