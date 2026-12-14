@@ -22,7 +22,7 @@ impl TextInput {
     }
 
     fun with_value(v: str) -> TextInput {
-        return TextInput(value: v, cursor: v.length(), style: Style.new(), focused: true)
+        return TextInput(value: v, cursor: v.byte_len(), style: Style.new(), focused: true)
     }
 
     fun focus(self, on: bool) {
@@ -58,7 +58,7 @@ impl TextInput {
                 true
             }
             case End {
-                self.cursor = self.value.length()
+                self.cursor = self.value.byte_len()
                 true
             }
             case _ { false }
@@ -66,10 +66,10 @@ impl TextInput {
     }
 
     fun insert(self, s: str) {
-        let before = self.value.substring(0, self.cursor)
-        let after = self.value.substring(self.cursor, self.value.length())
+        let before = self.value.byte_slice(0, self.cursor)
+        let after = self.value.byte_slice(self.cursor, self.value.byte_len())
         self.value = "${before}${s}${after}"
-        self.cursor = self.cursor + s.length()
+        self.cursor = self.cursor + s.byte_len()
     }
 
     fun backspace(self) {
@@ -77,18 +77,18 @@ impl TextInput {
             return
         }
         let prev = self._prev_offset()
-        let after = self.value.substring(self.cursor, self.value.length())
-        self.value = "${self.value.substring(0, prev)}${after}"
+        let after = self.value.byte_slice(self.cursor, self.value.byte_len())
+        self.value = "${self.value.byte_slice(0, prev)}${after}"
         self.cursor = prev
     }
 
     fun delete(self) {
-        if self.cursor >= self.value.length() {
+        if self.cursor >= self.value.byte_len() {
             return
         }
         let c = decode(self.value, self.cursor)
-        let before = self.value.substring(0, self.cursor)
-        let after = self.value.substring(self.cursor + c.size, self.value.length())
+        let before = self.value.byte_slice(0, self.cursor)
+        let after = self.value.byte_slice(self.cursor + c.size, self.value.byte_len())
         self.value = "${before}${after}"
     }
 
@@ -99,7 +99,7 @@ impl TextInput {
     }
 
     fun right(self) {
-        if self.cursor < self.value.length() {
+        if self.cursor < self.value.byte_len() {
             self.cursor = self.cursor + decode(self.value, self.cursor).size
         }
     }
@@ -119,7 +119,7 @@ impl TextInput {
     // the display form so embedded newlines (from a paste) line up with what
     // render draws.
     fun _cursor_col(self) -> int {
-        return width(_display(self.value.substring(0, self.cursor)))
+        return width(_display(self.value.byte_slice(0, self.cursor)))
     }
 }
 
@@ -147,9 +147,9 @@ impl Widget for TextInput {
             let cx = area.x + cur - skip
             let at = self.cursor
             var under = " "
-            if at < self.value.length() {
+            if at < self.value.byte_len() {
                 let c = decode(self.value, at)
-                under = _display(self.value.substring(at, at + c.size))
+                under = _display(self.value.byte_slice(at, at + c.size))
             }
             buf.set(cx, area.y, under, self.style.reverse())
         }
@@ -164,10 +164,10 @@ fun _drop_cols(s: str, n: int) -> str {
     }
     var dropped = 0
     var i = 0
-    while i < s.length() and dropped < n {
+    while i < s.byte_len() and dropped < n {
         let c = decode(s, i)
         dropped = dropped + c.width
         i = i + c.size
     }
-    return s.substring(i, s.length())
+    return s.byte_slice(i, s.byte_len())
 }
