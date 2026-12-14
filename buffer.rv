@@ -66,7 +66,7 @@ impl Buffer {
         }
         var cx = x
         var i = 0
-        let n = s.length()
+        let n = s.byte_len()
         while i < n and cx < self.w {
             let c = decode(s, i)
             if c.size == 0 {
@@ -80,7 +80,7 @@ impl Buffer {
                     return cx + 1
                 }
                 if cx >= 0 {
-                    self.set(cx, y, s.substring(i, i + c.size), style)
+                    self.set(cx, y, s.byte_slice(i, i + c.size), style)
                     if c.width == 2 {
                         self.set(cx + 1, y, "", style)
                     }
@@ -146,7 +146,7 @@ fun diff(old: Buffer, new: Buffer) -> str {
                     have_style = true
                 }
                 out.push(nc.ch)
-                cur_x = x + (1 if nc.ch.length() == 1 else char_width(decode(nc.ch, 0).cp))
+                cur_x = x + (1 if nc.ch.byte_len() == 1 else char_width(decode(nc.ch, 0).cp))
                 cur_y = y
             }
             x = x + 1

@@ -109,7 +109,7 @@ fun _wrap_paragraph(out: list[str], para: str, max: int) {
             while width(rest) > max {
                 let head = truncate(rest, max)
                 out.push(head)
-                rest = rest.substring(head.length(), rest.length())
+                rest = rest.byte_slice(head.byte_len(), rest.byte_len())
             }
             line = rest
             line_w = width(rest)
