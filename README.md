@@ -53,7 +53,7 @@ fun main() {
 ## Install
 
 ```
-rvpm add github.com/martian56/plumage@v0.11.0
+rvpm add github.com/martian56/plumage@v0.12.0
 rvpm add github.com/martian56/perch@v0.7.0
 ```
 
